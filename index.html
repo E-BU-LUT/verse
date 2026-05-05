@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Modern ve şık sohbet uygulaması - Arkadaşlarınla gerçek zamanlı mesajlaş">
+    <title>ChatVerse — Sohbet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ========== LOGIN SCREEN ========== -->
+    <div id="login-screen" class="login-screen">
+        <!-- LANGUAGE SELECTOR -->
+        <div class="lang-selector-container">
+            <select id="lang-select" class="lang-select">
+                <option value="tr">🇹🇷 Türkçe</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="de">🇩🇪 Deutsch</option>
+                <option value="ar">🇸🇦 العربية</option>
+            </select>
+        </div>
+
+        <div class="login-bg-orb login-bg-orb--1"></div>
+        <div class="login-bg-orb login-bg-orb--2"></div>
+        <div class="login-bg-orb login-bg-orb--3"></div>
+
+        <div class="login-card">
+            <div class="login-logo">
+                <svg viewBox="0 0 48 48" width="56" height="56" fill="none">
+                    <rect rx="14" width="48" height="48" fill="url(#logo-grad)" />
+                    <path d="M14 17a2 2 0 012-2h16a2 2 0 012 2v10a2 2 0 01-2 2h-5l-4 4-4-4h-3a2 2 0 01-2-2V17z"
+                        fill="#fff" opacity=".9" />
+                    <circle cx="20" cy="22" r="2" fill="#7c3aed" />
+                    <circle cx="28" cy="22" r="2" fill="#7c3aed" />
+                    <defs>
+                        <linearGradient id="logo-grad" x1="0" y1="0" x2="48" y2="48">
+                            <stop stop-color="#7c3aed" />
+                            <stop offset="1" stop-color="#2563eb" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <h1 class="login-title">ChatVerse</h1>
+            <p class="login-subtitle" data-i18n="login_subtitle">Sohbete katıl, bağlantı kur</p>
+
+            <label class="login-label" for="username-input" data-i18n="login_username_label">Kullanıcı Adı</label>
+            <input type="text" id="username-input" class="login-input" placeholder="Adınızı girin..."
+                data-i18n-placeholder="login_username_placeholder" maxlength="20" autocomplete="off">
+
+            <label class="login-label" for="password-input" data-i18n="login_password_label">Şifre (İsteğe
+                Bağlı)</label>
+            <input type="password" id="password-input" class="login-input" placeholder="Şifreniz..."
+                data-i18n-placeholder="login_password_placeholder" maxlength="50" autocomplete="off">
+
+            <label class="login-label" data-i18n="login_avatar_label">Avatar Seçin</label>
+            <div class="avatar-grid" id="avatar-grid"></div>
+
+            <button id="login-btn" class="login-btn" disabled>
+                <span data-i18n="login_btn">Sohbete Başla</span>
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor">
+                    <path
+                        d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" />
+                </svg>
+            </button>
+
+            <div class="login-divider">
+                <span data-i18n="login_divider">veya</span>
+            </div>
+
+            <button id="metamask-btn" class="metamask-btn">
+                <svg viewBox="0 0 64 64" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M60.1 23.3l-13-17.6c-.3-.5-1-.6-1.5-.3l-12.7 7.7-12.7-7.7c-.5-.3-1.2-.2-1.5.3l-13 17.6c-.3.4-.3 1 0 1.4L20.8 45.4c.4.5 1.1.5 1.5 0L33 33l10.7 12.4c.4.5 1.1.5 1.5 0l15.1-20.7c.2-.4.1-1-.2-1.4z"
+                        fill="#f6851b" />
+                    <path
+                        d="M33 33c-3.1 0-5.7-2.5-5.7-5.7V17c0-3.1 2.5-5.7 5.7-5.7s5.7 2.5 5.7 5.7v10.3c0 3.2-2.5 5.7-5.7 5.7z"
+                        fill="#e2761b" />
+                </svg>
+                <span data-i18n="login_metamask_btn">MetaMask ile Giriş Yap</span>
+            </button>
+            <div id="metamask-info" class="metamask-info hidden" data-i18n="login_metamask_info">MetaMask cüzdanı kurmak
+                ücretsizdir.</div>
+        </div>
+    </div>
+    </div>
+
+    <!-- ========== SERVER SCREEN ========== -->
+    <div id="server-screen" class="server-screen hidden">
+        <div class="login-bg-orb login-bg-orb--1"></div>
+        <div class="login-bg-orb login-bg-orb--2"></div>
+
+        <div class="server-screen-inner">
+            <div class="server-screen-header">
+                <div class="login-logo" style="margin-bottom:0">
+                    <svg viewBox="0 0 48 48" width="40" height="40" fill="none">
+                        <rect rx="12" width="48" height="48" fill="url(#logo-grad3)" />
+                        <path d="M14 17a2 2 0 012-2h16a2 2 0 012 2v10a2 2 0 01-2 2h-5l-4 4-4-4h-3a2 2 0 01-2-2V17z"
+                            fill="#fff" opacity=".9" />
+                        <defs>
+                            <linearGradient id="logo-grad3" x1="0" y1="0" x2="48" y2="48">
+                                <stop stop-color="#7c3aed" />
+                                <stop offset="1" stop-color="#2563eb" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="server-screen-title" data-i18n="server_screen_title">Sunucu Seç</h2>
+                    <p class="server-screen-sub" data-i18n="server_screen_sub">Bir sunucuya katıl veya yeni oluştur</p>
+                </div>
+            </div>
+
+            <div class="server-action-btns">
+                <button id="btn-create-server" class="server-action-btn create-btn">
+                    <span class="server-action-icon">✨</span>
+                    <span data-i18n="btn_create_server">Yeni Sunucu Oluştur</span>
+                </button>
+            </div>
+
+            <div class="server-search-container">
+                <input type="text" id="server-search-input" class="login-input server-search-input"
+                    placeholder="Sunucu Ara..." data-i18n-placeholder="server_search_placeholder" autocomplete="off">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                    class="search-icon">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </div>
+
+            <h3 class="server-list-title" data-i18n="server_list_title">Mevcut Sunucular</h3>
+            <div id="server-list" class="server-list">
+                <div class="server-list-empty" data-i18n="server_list_empty">Henüz sunucu yok. İlk sunucuyu oluştur!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== CHAT APP ========== -->
+    <div id="chat-app" class="chat-app hidden">
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                        <rect rx="10" width="48" height="48" fill="url(#logo-grad2)" />
+                        <path d="M14 17a2 2 0 012-2h16a2 2 0 012 2v10a2 2 0 01-2 2h-5l-4 4-4-4h-3a2 2 0 01-2-2V17z"
+                            fill="#fff" opacity=".9" />
+                        <defs>
+                            <linearGradient id="logo-grad2" x1="0" y1="0" x2="48" y2="48">
+                                <stop stop-color="#7c3aed" />
+                                <stop offset="1" stop-color="#2563eb" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="sidebar-brand" id="sidebar-server-name">ChatVerse</span>
+                </div>
+                <button id="btn-delete-server" class="admin-only server-delete-btn-sidebar hidden"
+                    data-i18n-title="btn_delete_server" title="Sunucuyu Sil">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- CHANNELS -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-section-title">
+                    <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M9.243 3.03a1 1 0 01.727 1.213L9.53 6h2.94l.56-2.243a1 1 0 111.94.486L14.53 6H17a1 1 0 110 2h-2.97l-.5 2H16a1 1 0 110 2h-2.97l-.56 2.243a1 1 0 11-1.94-.486L11.03 12H8.09l-.56 2.243a1 1 0 11-1.94-.486L6.03 12H3a1 1 0 110-2h3.53l.5-2H5a1 1 0 010-2h2.53l.56-2.243a1 1 0 011.213-.727zM9.03 8l-.5 2h2.94l.5-2H9.03z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <span data-i18n="sidebar_channels">Kanallar</span>
+                    <button id="add-channel-btn" class="sidebar-add-btn admin-only hidden" title="Kanal Ekle"
+                        data-i18n-title="btn_add_channel">+</button>
+                </h3>
+                <ul class="channel-list" id="channel-list"></ul>
+            </div>
+
+            <!-- VOICE CHANNELS -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-section-title">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                        <line x1="12" x2="12" y1="19" y2="22" />
+                        <line x1="8" x2="16" y1="22" y2="22" />
+                    </svg>
+                    <span data-i18n="sidebar_voice_channels">Sesli Odalar</span>
+                    <button id="add-voice-room-btn" class="sidebar-add-btn admin-only hidden" title="Sesli Oda Ekle"
+                        data-i18n-title="btn_add_voice_room">+</button>
+                </h3>
+                <ul class="voice-list" id="voice-list"></ul>
+            </div>
+
+            <!-- DM -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-section-title">
+                    <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor">
+                        <path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z" />
+                        <path
+                            d="M15 7v2a4 4 0 01-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 002-2V9a2 2 0 00-2-2h-1z" />
+                    </svg>
+                    <span data-i18n="sidebar_dm">Özel Mesajlar</span>
+                </h3>
+                <ul class="dm-list" id="dm-list"></ul>
+            </div>
+
+            <!-- ONLINE USERS -->
+            <div class="sidebar-section">
+                <h3 class="sidebar-section-title">
+                    <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor">
+                        <path
+                            d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
+                    </svg>
+                    <span data-i18n="sidebar_online">Çevrimiçi</span> — <span id="online-count">0</span>
+                </h3>
+                <ul class="user-list" id="user-list"></ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user" id="sidebar-user">
+                    <div class="sidebar-user-avatar" id="sidebar-user-avatar"></div>
+                    <div class="sidebar-user-info">
+                        <span class="sidebar-user-name" id="sidebar-user-name"></span>
+                        <span class="sidebar-user-status" data-i18n="status_online">Çevrimiçi</span>
+                    </div>
+                    <button id="btn-leave-server" class="leave-server-btn" title="Sunucudan Ayrıl"
+                        data-i18n-title="btn_leave_server">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MOBILE OVERLAY -->
+        <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+        <!-- MAIN CHAT AREA -->
+        <main class="chat-main">
+            <!-- CHAT HEADER -->
+            <header class="chat-header">
+                <button id="menu-btn" class="menu-btn">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6" />
+                        <line x1="3" y1="12" x2="21" y2="12" />
+                        <line x1="3" y1="18" x2="21" y2="18" />
+                    </svg>
+                </button>
+                <div class="chat-header-info">
+                    <h2 class="chat-header-channel" id="chat-header-channel"># genel</h2>
+                    <span class="chat-header-desc" id="chat-header-desc" data-i18n="channel_genel_desc">Genel sohbet
+                        kanalı</span>
+                </div>
+                <div class="chat-header-actions">
+                    <button class="icon-btn" id="members-btn" title="Üyeler" data-i18n-title="btn_members">
+                        <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor">
+                            <path
+                                d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- VOICE MEETING UI -->
+            <div id="meeting-ui" class="meeting-ui hidden">
+                <div class="meeting-header">
+                    <h2 id="meeting-title"><span class="voice-icon">🔊</span> <span id="meeting-room-name">Toplantı
+                            Odası</span></h2>
+                    <span class="meeting-status" id="meeting-status" data-i18n="meeting_connecting">Bağlanıyor...</span>
+                </div>
+
+                <div class="meeting-grid-container">
+                    <div id="screen-share-container" class="screen-share-container hidden">
+                        <video id="screen-share-video" autoplay playsinline></video>
+                        <span class="screen-share-badge" data-i18n="screen_sharing_badge">Ekran Paylaşımı</span>
+                        <button id="fullscreen-btn" class="fullscreen-btn" title="Tam Ekran"
+                            data-i18n-title="btn_fullscreen">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="participant-grid" id="participant-grid">
+                        <!-- Participants injected here -->
+                    </div>
+                </div>
+
+                <div class="meeting-controls">
+                    <button class="meet-btn mute-btn" id="meet-mute-btn" title="Mikrofonu Kapat/Aç"
+                        data-i18n-title="btn_mute">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                            <line x1="12" x2="12" y1="19" y2="22" />
+                            <line x1="8" x2="16" y1="22" y2="22" />
+                        </svg>
+                    </button>
+                    <button class="meet-btn share-btn" id="meet-share-btn" title="Ekran Paylaş"
+                        data-i18n-title="btn_share_screen">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                    </button>
+                    <button class="meet-btn leave-btn" id="meet-leave-btn" title="Odadan Ayrıl"
+                        data-i18n-title="btn_leave">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                    </button>
+                </div>
+                <!-- Hidden audios for remote tracks -->
+                <div id="remote-audios"></div>
+            </div>
+
+            <!-- MESSAGES -->
+            <div class="chat-messages" id="chat-messages">
+                <div class="chat-welcome" id="chat-welcome">
+                    <div class="chat-welcome-icon">💬</div>
+                    <h3 data-i18n="welcome_title">Hoş Geldin!</h3>
+                    <p><span id="welcome-channel-name"># genel</span> <span data-i18n="welcome_desc">kanalına hoş
+                            geldin. Bir mesaj yazarak sohbete başla!</span></p>
+                </div>
+            </div>
+
+            <!-- TYPING INDICATOR -->
+            <div class="typing-indicator hidden" id="typing-indicator">
+                <div class="typing-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <span class="typing-text" id="typing-text" data-i18n="typing_indicator">birisi yazıyor...</span>
+            </div>
+
+            <!-- MESSAGE INPUT -->
+            <div class="chat-input-area">
+                <div class="chat-input-wrapper">
+                    <button class="emoji-btn" id="emoji-btn" title="Emoji" data-i18n-title="btn_emoji">
+                        <svg viewBox="0 0 20 20" width="22" height="22" fill="currentColor">
+                            <path fill-rule="evenodd"
+                                d="M10 18a8 8 0 100-16 8 8 0 000 16zM7 9a1 1 0 100-2 1 1 0 000 2zm7-1a1 1 0 11-2 0 1 1 0 012 0zm-.464 5.535a1 1 0 10-1.415-1.414 3 3 0 01-4.242 0 1 1 0 00-1.415 1.414 5 5 0 007.072 0z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <input type="text" id="message-input" class="message-input" placeholder="Mesajınızı yazın..."
+                        data-i18n-placeholder="chat_input_placeholder" autocomplete="off">
+                    <button class="send-btn" id="send-btn" title="Gönder" data-i18n-title="btn_send">
+                        <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor">
+                            <path
+                                d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- EMOJI PICKER -->
+        <div class="emoji-picker hidden" id="emoji-picker">
+            <div class="emoji-picker-header">
+                <h4 data-i18n="emoji_title">Emoji</h4>
+                <input type="text" id="emoji-search" class="emoji-search" placeholder="Ara..."
+                    data-i18n-placeholder="emoji_search_placeholder">
+            </div>
+            <div class="emoji-categories" id="emoji-categories"></div>
+            <div class="emoji-grid" id="emoji-grid"></div>
+        </div>
+    </div>
+
+    <!-- ========== MODALS ========== -->
+
+    <!-- CREATE / JOIN SERVER MODAL -->
+    <div id="server-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <button class="modal-close" id="server-modal-close">✕</button>
+            <h3 id="server-modal-title" class="modal-title"></h3>
+            <div id="server-modal-body" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- CHANNEL MODAL (add/edit) -->
+    <div id="channel-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <button class="modal-close" id="channel-modal-close">✕</button>
+            <h3 id="channel-modal-title" class="modal-title" data-i18n="modal_add_channel">Kanal Ekle</h3>
+            <div class="modal-body">
+                <label class="modal-label" data-i18n="label_channel_name">Kanal Adı</label>
+                <input type="text" id="channel-modal-name" class="modal-input" maxlength="30" placeholder="genel...">
+                <label class="modal-label" data-i18n="label_channel_icon">İkon</label>
+                <div class="icon-picker" id="channel-icon-picker"></div>
+                <input type="hidden" id="channel-modal-icon" value="💬">
+                <input type="hidden" id="channel-modal-edit-id" value="">
+                <button id="channel-modal-submit" class="modal-submit-btn">
+                    <span data-i18n="btn_save">Kaydet</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VOICE ROOM MODAL (add/edit) -->
+    <div id="voice-room-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <button class="modal-close" id="voice-room-modal-close">✕</button>
+            <h3 id="voice-room-modal-title" class="modal-title" data-i18n="modal_add_voice_room">Sesli Oda Ekle</h3>
+            <div class="modal-body">
+                <label class="modal-label" data-i18n="label_room_name">Oda Adı</label>
+                <input type="text" id="voice-room-modal-name" class="modal-input" maxlength="30"
+                    placeholder="Toplantı Odası...">
+                <input type="hidden" id="voice-room-modal-edit-id" value="">
+                <button id="voice-room-modal-submit" class="modal-submit-btn">
+                    <span data-i18n="btn_save">Kaydet</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRM DELETE MODAL -->
+    <div id="confirm-modal" class="modal-backdrop hidden">
+        <div class="modal-card modal-card--sm">
+            <h3 class="modal-title" id="confirm-modal-title" data-i18n="modal_confirm_delete">Silmek istediğine emin
+                misin?</h3>
+            <p class="modal-desc" id="confirm-modal-desc"></p>
+            <div class="modal-actions">
+                <button id="confirm-modal-cancel" class="modal-cancel-btn" data-i18n="btn_cancel">İptal</button>
+                <button id="confirm-modal-ok" class="modal-delete-btn" data-i18n="btn_delete">Sil</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTEXT MENU -->
+    <div id="context-menu" class="context-menu hidden">
+        <button class="context-menu-item" id="ctx-edit" data-i18n="ctx_edit">✏️ Düzenle</button>
+        <button class="context-menu-item" id="ctx-delete" data-i18n="ctx_delete">🗑️ Sil</button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

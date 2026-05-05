@@ -1,0 +1,163 @@
+{
+  "servers": {
+    "7cd5849f0336": {
+      "name": "Test Sunucu",
+      "password": null,
+      "owner": "TestUser12",
+      "admins": [
+        "TestUser12"
+      ],
+      "channels": [
+        {
+          "id": "genel",
+          "name": "genel",
+          "icon": "💬"
+        },
+        {
+          "id": "teknoloji",
+          "name": "teknoloji",
+          "icon": "💻"
+        },
+        {
+          "id": "oyun-mmh3tzz8",
+          "name": "Oyun",
+          "icon": "🔬"
+        }
+      ],
+      "voiceRooms": [
+        {
+          "id": "toplanti-1",
+          "name": "Toplantı Odası 1"
+        },
+        {
+          "id": "vr-mmh3wyxx",
+          "name": "ءر"
+        }
+      ],
+      "messages": {
+        "genel": [
+          {
+            "id": "1772935271466_yv3hu",
+            "author": "Rydyduf",
+            "avatar": "🦊",
+            "text": ".",
+            "channel": "genel",
+            "time": "2026-03-08T02:01:11.466Z"
+          },
+          {
+            "id": "1772935586031_lbwwq",
+            "author": "Rt",
+            "avatar": "🐶",
+            "text": ".",
+            "channel": "genel",
+            "time": "2026-03-08T02:06:26.031Z"
+          }
+        ],
+        "teknoloji": [
+          {
+            "id": "1772935261816_zmnmc",
+            "author": "Rydyduf",
+            "avatar": "🦊",
+            "text": ".",
+            "channel": "teknoloji",
+            "time": "2026-03-08T02:01:01.817Z"
+          }
+        ],
+        "oyun-mmh3tzz8": []
+      }
+    },
+    "06ff1ce1ab8f": {
+      "name": "xxxxxxx",
+      "password": "123",
+      "owner": "cscd",
+      "admins": [
+        "cscd",
+        "asxd",
+        "hf",
+        "fn",
+        "Eygf"
+      ],
+      "channels": [
+        {
+          "id": "genel",
+          "name": "genel",
+          "icon": "💬"
+        },
+        {
+          "id": "teknoloji",
+          "name": "teknoloji",
+          "icon": "💻"
+        }
+      ],
+      "voiceRooms": [
+        {
+          "id": "toplanti-1",
+          "name": "Toplantı Odası 1"
+        },
+        {
+          "id": "vr-mmh46kxm",
+          "name": "12"
+        },
+        {
+          "id": "vr-mmh4xeee",
+          "name": "Rjhc"
+        }
+      ],
+      "messages": {
+        "genel": [],
+        "teknoloji": []
+      }
+    },
+    "ea59968e0638": {
+      "name": "Thh",
+      "password": null,
+      "owner": "2es",
+      "admins": [
+        "2es"
+      ],
+      "channels": [
+        {
+          "id": "genel",
+          "name": "genel",
+          "icon": "💬"
+        },
+        {
+          "id": "teknoloji",
+          "name": "teknoloji",
+          "icon": "💻"
+        }
+      ],
+      "voiceRooms": [
+        {
+          "id": "toplanti-1",
+          "name": "Toplantı Odası 1"
+        }
+      ],
+      "messages": {
+        "genel": [],
+        "teknoloji": []
+      }
+    }
+  },
+  "dm": {
+    "Rydyduf::TestUser12": [
+      {
+        "id": "1772935283894_65s30",
+        "author": "Rydyduf",
+        "avatar": "🦊",
+        "to": "TestUser12",
+        "text": ".",
+        "time": "2026-03-08T02:01:23.894Z"
+      },
+      {
+        "id": "1772935291896_iawqm",
+        "author": "Rydyduf",
+        "avatar": "🦊",
+        "to": "TestUser12",
+        "text": ".....",
+        "time": "2026-03-08T02:01:31.896Z"
+      }
+    ]
+  },
+  "users": {}
+}
